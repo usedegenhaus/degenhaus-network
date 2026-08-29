@@ -6,8 +6,8 @@
  */
 export const token = {
   name: "Degenhaus",
-  symbol: "DEGENS",
-  ticker: "$DEGENS",
+  symbol: "DEGENHAUS",
+  ticker: "$DEGENHAUS",
   decimals: 6,
   supply: 1_000_000_000,
   /**

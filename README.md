@@ -6,7 +6,7 @@ never out of principal.
 
 Sign in from **Solana**, **Robinhood Chain** or **BNB Chain**.
 
-Live at [degenhaus.fund](https://degenhaus.fund) · `$DEGENS`
+Live at [degenhaus.fund](https://degenhaus.fund) · `$DEGENHAUS`
 
 ## What it does
 
@@ -90,7 +90,7 @@ Two files are worth knowing about before changing anything else:
 
 ## Token
 
-`$DEGENS` is the house token. The mint in `src/config/token.ts` is a placeholder
+`$DEGENHAUS` is the house token. The mint in `src/config/token.ts` is a placeholder
 until launch, and `token.live` is `false` — which is why the footer says the
 token is not trading rather than linking to a market that does not exist. Set
 the real mint and flip that flag and every market link follows.
