@@ -127,6 +127,16 @@ const TOKENS: [name: string, symbol: string, tint: string][] = [
   ["Loose Change", "LOOSE", "#b59b57"],
 ];
 
+/**
+ * Where a token's mark lives.
+ *
+ * Derived from the symbol rather than listed separately: one name, one file,
+ * and no way for a table of paths to fall out of step with the tokens.
+ */
+export function tokenLogo(symbol: string): string {
+  return `/images/tokens/${symbol.toLowerCase()}.webp`;
+}
+
 let positionCounter = 0;
 
 /**
@@ -152,6 +162,7 @@ function position(input: {
     symbol,
     mint: address(`mint:${symbol}:${id}`),
     tint,
+    logo: tokenLogo(symbol),
     costSol: input.cost,
     exitSol: input.exit ?? 0,
     heldHours: input.held,

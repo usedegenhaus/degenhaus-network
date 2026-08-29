@@ -11,6 +11,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Empty } from "@/components/Empty";
+import { TokenLogo } from "@/components/TokenLogo";
 import { Info } from "@/components/Info";
 import { Plate } from "@/components/Plate";
 import { Sol } from "@/components/Money";
@@ -365,18 +366,7 @@ function BackPanel({
 
 function TokenTile({ p }: { p: Position }) {
   return (
-    <span
-      aria-hidden
-      className="grid h-8 w-8 shrink-0 place-items-center rounded"
-      style={{ background: `${p.tint}22`, border: `1px solid ${p.tint}55` }}
-    >
-      <span
-        className="tabular text-[0.5625rem] font-bold"
-        style={{ color: p.tint }}
-      >
-        {p.symbol.slice(0, 3)}
-      </span>
-    </span>
+    <TokenLogo symbol={p.symbol} tint={p.tint} logo={p.logo} name={p.token} />
   );
 }
 

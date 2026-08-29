@@ -13,6 +13,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { BookRow } from "@/components/BookRow";
 import { Empty } from "@/components/Empty";
+import { TokenLogo } from "@/components/TokenLogo";
 import { Info } from "@/components/Info";
 import { Plate } from "@/components/Plate";
 import {
@@ -286,21 +287,12 @@ function TradesPanel() {
               className="row flex items-center gap-3 px-3 py-2.5"
             >
               <Plate seat={i + 1} />
-              <span
-                aria-hidden
-                className="grid h-8 w-8 shrink-0 place-items-center rounded"
-                style={{
-                  background: `${t.position.tint}22`,
-                  border: `1px solid ${t.position.tint}55`,
-                }}
-              >
-                <span
-                  className="tabular text-[0.5625rem] font-bold"
-                  style={{ color: t.position.tint }}
-                >
-                  {t.position.symbol.slice(0, 3)}
-                </span>
-              </span>
+              <TokenLogo
+                symbol={t.position.symbol}
+                tint={t.position.tint}
+                logo={t.position.logo}
+                name={t.position.token}
+              />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[0.8125rem] text-chalk">
                   {t.position.token}

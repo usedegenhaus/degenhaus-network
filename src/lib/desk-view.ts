@@ -22,6 +22,7 @@ export interface PositionView {
   symbol: string;
   mint: string;
   tint: string;
+  logo: string | null;
   costSol: number;
   valueSol: number;
   pnlSol: number;
@@ -84,6 +85,7 @@ export function viewDesk(desk: Desk, address: string, now: number): DeskView {
       symbol: p.symbol,
       mint: p.mint,
       tint: p.tint,
+      logo: p.logo,
       costSol: p.costSol,
       valueSol,
       pnlSol: round(valueSol - p.costSol),

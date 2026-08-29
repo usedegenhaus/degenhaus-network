@@ -20,6 +20,14 @@ export interface Position {
   mint: string;
   /** Colour used for the fallback token tile. */
   tint: string;
+  /**
+   * The token's own mark, when the floor has one drawn for it.
+   *
+   * Null for anything bought by pasting an address the house has never seen —
+   * which is most of what a real book would hold, so the fallback tile is the
+   * normal case rather than an error state.
+   */
+  logo: string | null;
   /** SOL put into the position. */
   costSol: number;
   /** SOL taken out. Zero while the position is open. */

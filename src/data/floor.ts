@@ -257,6 +257,8 @@ export interface TokenRef {
   symbol: string;
   mint: string;
   tint: string;
+  /** The token's own mark, or null if the floor has none for it. */
+  logo: string | null;
   /** Last market cap the floor saw, in USD. */
   markMc: number;
 }
@@ -270,6 +272,7 @@ for (const b of floor) {
         symbol: p.symbol,
         mint: p.mint,
         tint: p.tint,
+        logo: p.logo,
         markMc: p.markMc,
       });
     }
@@ -294,7 +297,8 @@ export function tokenByMint(mint: string): TokenRef {
     name: "Unlisted token",
     symbol: mint.slice(0, 4).toUpperCase(),
     mint,
-    tint: "#8b8073",
+    tint: "#7d8781",
+    logo: null,
     markMc: 0,
   };
 }

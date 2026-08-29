@@ -11,6 +11,7 @@
 
 import { useState } from "react";
 import { Empty } from "@/components/Empty";
+import { TokenLogo } from "@/components/TokenLogo";
 import { Info } from "@/components/Info";
 import { Stat } from "@/components/Stat";
 import {
@@ -365,18 +366,12 @@ function Positions({ positions }: { positions: PositionView[] }) {
             key={p.id}
             className="flex flex-wrap items-center gap-3 border-b border-[var(--line-soft)] px-3 py-3 last:border-0"
           >
-            <span
-              aria-hidden
-              className="grid h-8 w-8 shrink-0 place-items-center rounded"
-              style={{ background: `${p.tint}22`, border: `1px solid ${p.tint}55` }}
-            >
-              <span
-                className="tabular text-[0.5625rem] font-bold"
-                style={{ color: p.tint }}
-              >
-                {p.symbol.slice(0, 3)}
-              </span>
-            </span>
+            <TokenLogo
+              symbol={p.symbol}
+              tint={p.tint}
+              logo={p.logo}
+              name={p.token}
+            />
 
             <span className="min-w-0 flex-1">
               <span className="block truncate text-[0.8125rem] text-chalk">
