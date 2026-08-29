@@ -1,0 +1,402 @@
+@import "tailwindcss";
+
+/*
+  DegenHaus — the floor.
+
+  The room is warm dark rather than blue dark: everything neutral is shifted
+  toward brown so the brass reads as metal in a room, not as a highlight on a
+  screen. Two accents carry direction (jade up, clay down) and one carries the
+  house itself (brass). Nothing else is coloured.
+*/
+
+@theme {
+  --color-void: #0b0907;
+  --color-slab: #14100c;
+  --color-raise: #1c1712;
+  --color-brass: #e0a33c;
+  --color-brass-deep: #a8762a;
+  --color-chalk: #efe7da;
+  --color-ash: #8b8073;
+  --color-jade: #52c08b;
+  --color-clay: #d9603f;
+
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
+}
+
+:root {
+  --line: rgba(224, 163, 60, 0.14);
+  --line-soft: rgba(239, 231, 218, 0.07);
+  --plate: linear-gradient(160deg, #d9a13c 0%, #8a5f1d 52%, #c9913a 100%);
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    min-width: 0;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-void);
+    color: var(--color-chalk);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.55;
+    letter-spacing: -0.006em;
+    -webkit-font-smoothing: antialiased;
+
+    /*
+      The room. A slow brass wash from the top left, so panels near the header
+      sit in a little more light than the ones at the bottom of a long list.
+    */
+    background-image:
+      radial-gradient(
+        120ch 60ch at 12% -10%,
+        rgba(224, 163, 60, 0.07),
+        transparent 65%
+      ),
+      radial-gradient(
+        90ch 50ch at 92% 4%,
+        rgba(82, 192, 139, 0.035),
+        transparent 60%
+      );
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: rgba(224, 163, 60, 0.28);
+    color: var(--color-chalk);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  /* Keyboard users get the brass ring; pointer users are not shouted at. */
+  :focus-visible {
+    outline: 2px solid var(--color-brass);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  /* ---------------------------------------------------------------- *
+   * Type roles
+   * ---------------------------------------------------------------- */
+
+  .display {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+  }
+
+  /* Small caps labels above a block. The tracking is what makes them read. */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-ash);
+  }
+
+  /* Every figure on the floor, so columns of numbers line up. */
+  .tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+
+  .up {
+    color: var(--color-jade);
+  }
+  .down {
+    color: var(--color-clay);
+  }
+  .flat {
+    color: var(--color-ash);
+  }
+
+  /* ---------------------------------------------------------------- *
+   * Surfaces
+   * ---------------------------------------------------------------- */
+
+  .panel {
+    background: color-mix(in oklab, var(--color-slab) 88%, transparent);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    backdrop-filter: blur(6px);
+  }
+
+  .panel-flat {
+    background: var(--color-slab);
+    border: 1px solid var(--line-soft);
+    border-radius: 6px;
+  }
+
+  .rule {
+    border: 0;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  /* ---------------------------------------------------------------- *
+   * The seat plate
+   *
+   * The house's one piece of jewellery. A book's rank is a numbered brass
+   * plate, and it is the same object everywhere it appears — leaderboard,
+   * list row, the book's own page — so a seat is recognisable at a glance
+   * without reading the number.
+   * ---------------------------------------------------------------- */
+
+  .plate {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.75rem;
+    height: 1.375rem;
+    padding: 0 0.3rem;
+    border-radius: 3px;
+    background: var(--plate);
+    color: #2b1c05;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 244, 214, 0.55),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+      0 1px 2px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Seats past the front row are cast in dull metal, not brass. */
+  .plate-cold {
+    background: linear-gradient(160deg, #3a332a 0%, #221d18 55%, #332c24 100%);
+    color: var(--color-ash);
+    box-shadow:
+      inset 0 1px 0 rgba(239, 231, 218, 0.08),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.4);
+  }
+
+  .plate-lg {
+    min-width: 2.5rem;
+    height: 2rem;
+    font-size: 0.875rem;
+    border-radius: 4px;
+  }
+
+  /* ---------------------------------------------------------------- *
+   * Controls
+   * ---------------------------------------------------------------- */
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    height: 2.125rem;
+    padding: 0 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--color-chalk);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      border-color 140ms ease,
+      background-color 140ms ease,
+      color 140ms ease;
+  }
+
+  .btn:hover:not(:disabled) {
+    border-color: rgba(224, 163, 60, 0.45);
+    background: rgba(224, 163, 60, 0.07);
+  }
+
+  .btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .btn-brass {
+    border-color: transparent;
+    background: var(--color-brass);
+    color: #241703;
+    font-weight: 600;
+  }
+
+  .btn-brass:hover:not(:disabled) {
+    background: #eeb555;
+    border-color: transparent;
+  }
+
+  .btn-sm {
+    height: 1.75rem;
+    padding: 0 0.6rem;
+    font-size: 0.75rem;
+  }
+
+  /* A segmented control: filters, sorts, sides of a market. */
+  .seg {
+    display: inline-flex;
+    padding: 2px;
+    border: 1px solid var(--line-soft);
+    border-radius: 5px;
+    background: rgba(0, 0, 0, 0.28);
+  }
+
+  .seg > button {
+    padding: 0.25rem 0.6rem;
+    border: 0;
+    border-radius: 3px;
+    background: transparent;
+    color: var(--color-ash);
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+      background-color 140ms ease,
+      color 140ms ease;
+  }
+
+  .seg > button:hover {
+    color: var(--color-chalk);
+  }
+
+  .seg > button[aria-pressed="true"] {
+    background: rgba(224, 163, 60, 0.14);
+    color: var(--color-brass);
+  }
+
+  .field {
+    width: 100%;
+    height: 2.25rem;
+    padding: 0 0.7rem;
+    border: 1px solid var(--line-soft);
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.3);
+    color: var(--color-chalk);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+  }
+
+  .field::placeholder {
+    color: rgba(139, 128, 115, 0.75);
+    font-family: var(--font-sans);
+  }
+
+  .field:focus {
+    border-color: rgba(224, 163, 60, 0.45);
+    outline: none;
+  }
+
+  /* A row that behaves like a link without being a wall of underlines. */
+  .row {
+    display: block;
+    border-bottom: 1px solid var(--line-soft);
+    transition: background-color 130ms ease;
+  }
+
+  .row:last-child {
+    border-bottom: 0;
+  }
+
+  .row:hover {
+    background: rgba(224, 163, 60, 0.05);
+  }
+
+  /* ---------------------------------------------------------------- *
+   * Scroll panels
+   *
+   * The three floor panels scroll on their own so the page keeps one
+   * header and the columns stay side by side.
+   * ---------------------------------------------------------------- */
+
+  .scroll-y {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  /*
+    Scrollbar styling without the scrolling, for panels that only scroll at
+    wide widths — where they sit in a column beside two others. Stacked on a
+    phone they run to their natural height instead.
+  */
+  .scroll-y,
+  .thin-scroll {
+    overscroll-behavior: contain;
+  }
+
+  .thin-scroll::-webkit-scrollbar,
+  .scroll-y::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .thin-scroll::-webkit-scrollbar-thumb,
+  .scroll-y::-webkit-scrollbar-thumb {
+    background: rgba(224, 163, 60, 0.18);
+    border-radius: 8px;
+  }
+
+  .thin-scroll::-webkit-scrollbar-track,
+  .scroll-y::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scroll-x {
+    overflow-x: auto;
+  }
+
+  /* ---------------------------------------------------------------- *
+   * Motion
+   *
+   * One gesture, used once: a panel settles into place on arrival. There
+   * is no ambient animation on a page whose numbers are the point.
+   * ---------------------------------------------------------------- */
+
+  @keyframes settle {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .settle {
+    animation: settle 320ms cubic-bezier(0.22, 0.8, 0.3, 1) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
