@@ -5,7 +5,7 @@
  * links below are all built from it, so nothing else needs touching.
  */
 export const token = {
-  name: "DegenHaus",
+  name: "Degenhaus",
   symbol: "DEGENS",
   ticker: "$DEGENS",
   decimals: 6,

@@ -55,10 +55,11 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "malformed ticket" }, { status: 400 });
   }
 
-  const ok = verifySignature({
+  const ok = await verifySignature({
     message: issued.message,
     address: session.address,
     signature,
+    family: session.family,
   });
   if (!ok) {
     return NextResponse.json(

@@ -11,7 +11,7 @@ import { useWallet, type WalletOption } from "@/lib/wallet";
  * visitor has to look.
  */
 export function WalletButton() {
-  const { connected, short, ready, openModal, disconnect, wallet } =
+  const { connected, short, ready, openModal, disconnect, wallet, chainLabel } =
     useWallet();
 
   if (!ready) {
@@ -34,10 +34,13 @@ export function WalletButton() {
     <button
       className="btn btn-sm tabular"
       onClick={() => void disconnect()}
-      title={`Signed in with ${wallet?.name ?? "a wallet"} — click to sign out`}
+      title={`Signed in on ${chainLabel} with ${wallet?.name ?? "a wallet"} — click to sign out`}
     >
       <span className="h-1.5 w-1.5 rounded-full bg-jade" aria-hidden />
       {short}
+      <span className="hidden text-[0.625rem] text-[var(--color-ash)] sm:inline">
+        {chainLabel}
+      </span>
     </button>
   );
 }
@@ -72,8 +75,10 @@ export function WalletModal() {
 
   if (!modalOpen) return null;
 
-  const installed = options.filter((o) => o.standard);
-  const rest = options.filter((o) => !o.standard);
+  const installed = options.filter((o) => o.installed);
+  const rest = options.filter((o) => !o.installed);
+  const solana = installed.filter((o) => o.family === "solana");
+  const evm = installed.filter((o) => o.family === "evm");
 
   return (
     <div
@@ -101,26 +106,42 @@ export function WalletModal() {
         </div>
         <p className="mb-4 text-xs leading-relaxed text-[var(--color-ash)]">
           Your wallet will ask you to sign a short statement. It proves the
-          address is yours. It is not a transaction — no SOL moves and no
+          address is yours. It is not a transaction — nothing moves and no
           network fee is paid.
         </p>
 
         <div className="scroll-y -mr-1 flex flex-col gap-1.5 pr-1">
-          {installed.map((o) => (
-            <WalletRow key={o.id} option={o} onPick={connect} busy={signing} />
-          ))}
+          {solana.length > 0 && (
+            <>
+              <p className="eyebrow mb-0.5">Solana</p>
+              {solana.map((o) => (
+                <WalletRow key={o.id} option={o} onPick={connect} busy={signing} />
+              ))}
+            </>
+          )}
+
+          {evm.length > 0 && (
+            <>
+              <p className="eyebrow mt-3 mb-0.5">
+                Robinhood Chain · BNB Chain
+              </p>
+              {evm.map((o) => (
+                <WalletRow key={o.id} option={o} onPick={connect} busy={signing} />
+              ))}
+            </>
+          )}
 
           {installed.length === 0 && (
             <p className="panel-flat px-3 py-2.5 text-[0.6875rem] leading-relaxed text-[var(--color-ash)]">
-              No Solana wallet is answering in this browser. Install one below,
-              then reload the page.
+              No wallet is answering in this browser. Install one below, then
+              reload the page.
             </p>
           )}
 
           {rest.length > 0 && (
             <>
               {installed.length > 0 && (
-                <p className="eyebrow mt-4 mb-1">More Solana wallets</p>
+                <p className="eyebrow mt-4 mb-1">More wallets</p>
               )}
               {rest.map((o) => (
                 <a
@@ -132,7 +153,9 @@ export function WalletModal() {
                 >
                   <WalletIcon src={o.icon} />
                   <span className="text-sm">{o.name}</span>
-                  <span className="eyebrow ml-auto">Install ↗</span>
+                  <span className="eyebrow ml-auto">
+                    {o.family === "solana" ? "Solana" : "EVM"} · Install ↗
+                  </span>
                 </a>
               ))}
             </>

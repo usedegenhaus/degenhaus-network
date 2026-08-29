@@ -2,7 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { brand } from "@/config/brand";
 
-/** The mark and the name. Always a link home, wherever it appears. */
+/**
+ * The mark and the name, set the way the brand's own cover sets them:
+ * the diamond in a dark tile, "Degenhaus" in white, ".fund" in green.
+ *
+ * Always a link home, wherever it appears.
+ */
 export function Logo({ compact = false }: { compact?: boolean }) {
   return (
     <Link
@@ -15,12 +20,12 @@ export function Logo({ compact = false }: { compact?: boolean }) {
         alt=""
         width={30}
         height={30}
-        className="rounded-md"
+        className="rounded-lg"
         priority
       />
       {!compact && (
         <span className="display text-[1.0625rem] tracking-tight">
-          Degen<span className="text-neon">Haus</span>
+          Degenhaus<span className="text-neon">.fund</span>
         </span>
       )}
     </Link>

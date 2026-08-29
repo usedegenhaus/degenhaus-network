@@ -4,7 +4,9 @@ import {
   NONCE_TTL_S,
   buildMessage,
   newNonce,
-  normaliseCluster,
+  normaliseAddress,
+  normaliseChainId,
+  normaliseFamily,
   requestOrigin,
 } from "@/lib/auth";
 
@@ -12,23 +14,32 @@ export const dynamic = "force-dynamic";
 
 /** Hand out a nonce and the exact statement the wallet should sign. */
 export async function POST(req: NextRequest) {
-  const { address, cluster } = (await req.json().catch(() => ({}))) as {
+  const body = (await req.json().catch(() => ({}))) as {
     address?: string;
-    cluster?: string;
+    family?: string;
+    chainId?: number;
   };
-  if (!address || typeof address !== "string" || address.length > 64) {
+  if (
+    !body.address ||
+    typeof body.address !== "string" ||
+    body.address.length > 64
+  ) {
     return NextResponse.json({ error: "address required" }, { status: 400 });
   }
 
+  const family = normaliseFamily(body.family);
+  const address = normaliseAddress(body.address, family);
+  const chainId = family === "evm" ? normaliseChainId(body.chainId) : null;
   const nonce = newNonce();
   const issuedAt = new Date().toISOString();
-  const resolved = normaliseCluster(cluster);
   const { domain, uri } = requestOrigin(req);
+
   const message = buildMessage({
     address,
     nonce,
     issuedAt,
-    cluster: resolved,
+    family,
+    chainId,
     domain,
     uri,
   });
@@ -36,7 +47,7 @@ export async function POST(req: NextRequest) {
   const res = NextResponse.json({ message });
   res.cookies.set(
     NONCE_COOKIE,
-    JSON.stringify({ address, cluster: resolved, message }),
+    JSON.stringify({ address, family, chainId, message }),
     {
       httpOnly: true,
       sameSite: "lax",

@@ -26,7 +26,7 @@ export function Footer() {
           />
           <div>
             <p className="display text-sm">
-              Degen<span className="text-neon">Haus</span>
+              Degenhaus<span className="text-neon">.fund</span>
             </p>
             <p className="text-[0.6875rem] text-[var(--color-ash)]">
               {brand.motto}

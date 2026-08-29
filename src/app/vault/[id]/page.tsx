@@ -21,7 +21,7 @@ export async function generateMetadata({
   return {
     title: found.vault.name,
     description:
-      `${found.vault.name} is seat ${found.seat} on the DegenHaus floor, run by ` +
+      `${found.vault.name} is seat ${found.seat} on the Degenhaus floor, run by ` +
       `${who} at a ${found.vault.profitFee}% profit fee.`,
   };
 }

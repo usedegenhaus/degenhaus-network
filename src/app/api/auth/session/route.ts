@@ -10,7 +10,8 @@ export async function GET(req: NextRequest) {
   if (!session) return NextResponse.json({ address: null });
   return NextResponse.json({
     address: session.address,
-    cluster: session.cluster,
+    family: session.family,
+    chainId: session.chainId,
     expiresAt: session.expiresAt,
   });
 }

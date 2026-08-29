@@ -17,6 +17,7 @@ import { PaperNote } from "@/components/SignedAction";
 import { brand } from "@/config/brand";
 import { token } from "@/config/token";
 import { SOL_USD } from "@/data/floor";
+import { explorerUrl } from "@/config/chains";
 import { useWallet } from "@/lib/wallet";
 import { money, since, sol, solSigned } from "@/lib/format";
 import type { DeskEntry } from "@/lib/desk";
@@ -34,8 +35,19 @@ const ENTRY_LABEL: Record<DeskEntry["kind"], string> = {
 };
 
 export default function ProfilePage() {
-  const { connected, ready, deskLoading, desk, address, wallet, disconnect, openModal } =
-    useWallet();
+  const {
+    connected,
+    ready,
+    deskLoading,
+    desk,
+    address,
+    wallet,
+    family,
+    chainId,
+    chainLabel,
+    disconnect,
+    openModal,
+  } = useWallet();
   const [copied, setCopied] = useState(false);
   const now = Date.now();
 
@@ -81,18 +93,25 @@ export default function ProfilePage() {
               <button className="btn btn-sm" onClick={() => void copy()}>
                 {copied ? "Copied" : "Copy"}
               </button>
-              <a
-                className="btn btn-sm"
-                href={`https://solscan.io/account/${address}`}
-                target="_blank"
-                rel="noreferrer noopener"
-              >
-                Solscan ↗
-              </a>
+              {(() => {
+                // Not every chain the house accepts has an explorer it knows
+                // of, and a dead link is worse than none.
+                const url = explorerUrl(family ?? "solana", address, chainId);
+                return url ? (
+                  <a
+                    className="btn btn-sm"
+                    href={url}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                  >
+                    Explorer ↗
+                  </a>
+                ) : null;
+              })()}
             </div>
             <p className="mt-2 text-[0.6875rem] text-[var(--color-ash)]">
-              Connected with {wallet?.name ?? "a Solana wallet"}. The house
-              holds no key to it and cannot move anything from it.
+              Connected on {chainLabel} with {wallet?.name ?? "a wallet"}. The
+              house holds no key to it and cannot move anything from it.
             </p>
             <button
               className="btn btn-sm mt-3"

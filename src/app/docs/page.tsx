@@ -7,7 +7,7 @@ import { houseRules, token } from "@/config/token";
 export const metadata: Metadata = {
   title: "How the house works",
   description:
-    "What DegenHaus is, what a signature does and does not authorise, how the profit fee works, and what the house does not hold.",
+    "What Degenhaus is, what a signature does and does not authorise, how the profit fee works, and what the house does not hold.",
 };
 
 /**
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 
 const SECTIONS = [
   { id: "what", n: 1, title: "What this is" },
-  { id: "signing", n: 2, title: "What a signature does" },
+  { id: "signing", n: 2, title: "Signing in, on three chains" },
   { id: "backing", n: 3, title: "Backing a book" },
   { id: "running", n: 4, title: "Running a book" },
   { id: "fees", n: 5, title: "The fee, exactly" },
@@ -71,12 +71,33 @@ export default function DocsPage() {
           </p>
         </Section>
 
-        <Section id="signing" n={2} title="What a signature does">
+        <Section id="signing" n={2} title="Signing in, on three chains">
           <p>
-            Connecting asks your wallet to sign one short statement. That proves
-            the address is yours and opens a session. It is a{" "}
+            You can sign in from <B>Solana</B>, <B>Robinhood Chain</B> or{" "}
+            <B>BNB Chain</B>. Whichever you use, connecting asks your wallet to
+            sign one short statement — that proves the address is yours and
+            opens a session. It is a{" "}
             <B>message signature, not a transaction</B>: nothing moves, and no
             network fee is paid.
+          </p>
+          <p>
+            Solana wallets sign ed25519; the two EVM chains sign through
+            <code className="tabular px-1 text-chalk">personal_sign</code>, and
+            the house recovers the signer and checks it against the address you
+            claimed. Your wallet is found by asking the browser what is
+            installed, so whatever you have turns up — no wallet fights another
+            for the connection.
+          </p>
+          <p>
+            The chain is read from your wallet rather than assumed, and written
+            into the statement you sign. The house does not hard-code a chain id
+            it has not confirmed, because a wrong one would put a false claim in
+            front of somebody about to sign.
+          </p>
+          <p>
+            One thing to be clear about: the chain is <B>how you sign in</B>.
+            The floor itself is denominated in SOL, and every book, figure and
+            fee on it is quoted that way, whichever wallet you arrived with.
           </p>
           <p>
             A session says who you are. It does not say what you agreed to — so

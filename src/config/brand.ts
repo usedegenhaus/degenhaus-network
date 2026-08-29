@@ -4,8 +4,8 @@
  * One place, so a rename never leaves a stale label in a corner of the UI.
  */
 export const brand = {
-  name: "DegenHaus",
-  wordmark: "DEGENHAUS",
+  name: "Degenhaus",
+  wordmark: "DEGENHAUS.FUND",
   tagline: "Back a book, or run one.",
   domain: "degenhaus.fund",
   url: "https://degenhaus.fund",

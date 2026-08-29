@@ -4,7 +4,10 @@ import {
   SESSION_COOKIE,
   SESSION_TTL_S,
   encodeSession,
-  normaliseCluster,
+  normaliseAddress,
+  normaliseChainId,
+  normaliseFamily,
+  sameAddress,
   verifySignature,
 } from "@/lib/auth";
 import { DESK_COOKIE } from "@/lib/desk";
@@ -32,24 +35,31 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  let challenge: { address: string; cluster: string; message: string };
+  let challenge: {
+    address: string;
+    family: string;
+    chainId: number | null;
+    message: string;
+  };
   try {
     challenge = JSON.parse(raw);
   } catch {
     return NextResponse.json({ error: "malformed challenge" }, { status: 400 });
   }
 
-  if (challenge.address !== address) {
+  const family = normaliseFamily(challenge.family);
+  if (!sameAddress(challenge.address, address, family)) {
     return NextResponse.json(
       { error: "That address is not the one the house challenged." },
       { status: 400 },
     );
   }
 
-  const ok = verifySignature({
+  const ok = await verifySignature({
     message: challenge.message,
-    address,
+    address: challenge.address,
     signature,
+    family,
   });
   if (!ok) {
     return NextResponse.json(
@@ -58,9 +68,11 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const cluster = normaliseCluster(challenge.cluster);
-  const res = NextResponse.json({ address, cluster });
-  res.cookies.set(SESSION_COOKIE, encodeSession(address, cluster), {
+  const settled = normaliseAddress(challenge.address, family);
+  const chainId = normaliseChainId(challenge.chainId);
+
+  const res = NextResponse.json({ address: settled, family, chainId });
+  res.cookies.set(SESSION_COOKIE, encodeSession(settled, family, chainId), {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
