@@ -40,27 +40,27 @@ export function GitHubIcon({ size = 16, className }: IconProps) {
   );
 }
 
-/**
- * Streamflow.
- *
- * A current rather than their wordmark: two stacked waves. The first attempt
- * was three straight lines, which at 16px is a menu button — an icon that
- * looks like a control people can press for something else is worse than no
- * icon. Waves cannot be mistaken for one. The name lives in the label and the
- * tooltip, so nothing rests on recognising a mark we do not ship.
- */
+/*
+  The Streamflow mark — three offset bars forming an S. Same glyph the
+  rentapi.org build links with, so a Streamflow link looks the same across
+  everything in this folder. Each bar is 24 x 6 inside the 24-square; the 1.25
+  gap and the 1.75 top offset are what keep it from reading as a hamburger.
+*/
 export function StreamflowIcon({ size = 16, className }: IconProps) {
   return (
-    <svg
-      {...box(size, className)}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.85"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M2.5 8.5c2.6-3.2 4.6-3.2 7 0s4.4 3.2 7 0" />
-      <path d="M2.5 15c2.6-3.2 4.6-3.2 7 0s4.4 3.2 7 0" />
+    <svg {...box(size, className)} fill="currentColor">
+      <path
+        d="M 6.027 0 C 2.698 0 0 2.687 0 6 L 18 6 C 21.314 6 24 3.314 24 0 Z"
+        transform="translate(0 1.75)"
+      />
+      <path
+        d="M 18.175 0 L 0 0 C 0 3.259 2.608 6 5.825 6 L 24 6 C 24 2.742 21.392 0 18.175 0 Z"
+        transform="translate(0 9)"
+      />
+      <path
+        d="M 6.027 0 C 2.698 0 0 2.687 0 6 L 6 6 C 9.314 6 12 3.314 12 0 Z"
+        transform="translate(0 16.25)"
+      />
     </svg>
   );
 }

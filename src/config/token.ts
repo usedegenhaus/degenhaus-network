@@ -14,7 +14,7 @@ export const token = {
    * PLACEHOLDER — swap this for the real mint address once the token is
    * launched. Every market link on the site is derived from it.
    */
-  mint: "DegenHausPLACEHoLDERMintAddre55Repl4ceMe111",
+  mint: "XXXXXXXXXXXXXXXXXXpump",
   /** Marked so the UI can say "not live yet" instead of linking into nothing. */
   live: false,
 } as const;

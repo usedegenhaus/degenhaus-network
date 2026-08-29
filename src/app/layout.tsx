@@ -76,8 +76,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    site: "@degenhaus",
-    creator: "@degenhaus",
+    site: "@usedegenhaus",
+    creator: "@usedegenhaus",
     title: `${brand.name} — ${brand.tagline}`,
     description,
     images: ["/images/og-image.webp"],

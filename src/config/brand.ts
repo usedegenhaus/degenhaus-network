@@ -12,7 +12,7 @@ export const brand = {
   /** Shown under the wordmark in the footer. */
   motto: "The floor never closes.",
   links: {
-    x: "https://x.com/degenhaus",
+    x: "https://x.com/usedegenhaus",
     github: "https://github.com/",
     streamflow: "https://app.streamflow.finance/contract/solana/mainnet/",
   },
