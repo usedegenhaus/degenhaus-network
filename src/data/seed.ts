@@ -11,6 +11,7 @@
  * of the app only ever reads the shapes in ./types.
  */
 
+import { CHAIN_TOKENS } from "./tokens.generated";
 import type { Investor, Manager, Position, Vault } from "./types";
 
 /** What SOL is worth in the seed, so USD figures stay internally consistent. */
@@ -100,32 +101,27 @@ export function manager(id: string): Manager {
 
 /* ------------------------------------------------------------------ *
  * Tokens the floor has traded
+ *
+ * Real Solana mints. Name, symbol, logo and market cap are resolved from
+ * each token's own metadata account by scripts/sync-tokens.mjs — nothing
+ * about a token is described here, because the chain already describes it.
  * ------------------------------------------------------------------ */
 
-const TOKENS: [name: string, symbol: string, tint: string][] = [
-  ["Kettle Cat", "KETTLE", "#e0a33c"],
-  ["Gravy", "GRAVY", "#b7742f"],
-  ["Bogpill", "BOGPILL", "#6f8f4a"],
-  ["Nimbus", "NIMBUS", "#7ea8c4"],
-  ["Wet Cement", "WETCEM", "#8b8073"],
-  ["Pigeon Post", "PIGEON", "#9b8fb0"],
-  ["Fondue", "FONDUE", "#d9a441"],
-  ["Slugger", "SLUG", "#4f7a63"],
-  ["Hall Monitor", "HALLMON", "#c15a4a"],
-  ["Moon Van", "MOONVAN", "#5f76b8"],
-  ["Torchbearer", "TORCH", "#d9603f"],
-  ["Snail Gang", "SNAIL", "#77925a"],
-  ["Tungsten", "TUNG", "#6a6f78"],
-  ["Clown Car", "CLWNCAR", "#c96aa0"],
-  ["Hamster Wheel", "WHEEL", "#c79a63"],
-  ["Dumpster", "DMPSTR", "#7a6a52"],
-  ["Anvil", "ANVIL", "#5b6068"],
-  ["Plinth", "PLINTH", "#a08a6d"],
-  ["Goose", "GOOSE", "#d6c07a"],
-  ["Marzipan", "MRZPN", "#d9a98b"],
-  ["Cold Open", "COLDOP", "#5f8f9b"],
-  ["Loose Change", "LOOSE", "#b59b57"],
-];
+const TOKENS = CHAIN_TOKENS;
+
+/**
+ * A colour for a token, derived from its mint.
+ *
+ * Only used behind the letter when an image is missing. Real tokens carry no
+ * colour on chain, and picking one by hand for twenty of them would be twenty
+ * more opinions nobody asked for.
+ */
+function tintFor(mint: string): string {
+  const hues = [38, 34, 44, 28, 16, 96, 168, 202, 262, 320];
+  const next = rng(`tint:${mint}`);
+  const hue = hues[Math.floor(next() * hues.length)];
+  return `hsl(${hue} 55% 62%)`;
+}
 
 let positionCounter = 0;
 
@@ -134,6 +130,13 @@ let positionCounter = 0;
  *
  * `exit` is the SOL the position returned; leave it out and the position is
  * still open, which is what the open-trades tables read.
+ *
+ * `entryMc` and `markMc` are given as a shape rather than as figures: what
+ * matters in the seed is the ratio between them, since that is what the trade's
+ * return story rests on. They are then anchored so the exit sits at the token's
+ * real market cap. Without that anchoring a BONK trade would show an entry cap
+ * of forty thousand dollars — a number invented for a token that does not
+ * exist, printed beside a token that does.
  */
 function position(input: {
   token: number;
@@ -143,20 +146,25 @@ function position(input: {
   entryMc: number;
   markMc: number;
 }): Position {
-  const [name, symbol, tint] = TOKENS[input.token % TOKENS.length];
+  const token = TOKENS[input.token % TOKENS.length];
   positionCounter += 1;
   const id = `p${positionCounter.toString().padStart(3, "0")}`;
+
+  const shape = input.markMc > 0 ? input.entryMc / input.markMc : 1;
+  const markMc = token.marketCapUsd || input.markMc;
+
   return {
     id,
-    token: name,
-    symbol,
-    mint: address(`mint:${symbol}:${id}`),
-    tint,
+    token: token.name,
+    symbol: token.symbol,
+    mint: token.mint,
+    tint: tintFor(token.mint),
+    logo: token.logo,
     costSol: input.cost,
     exitSol: input.exit ?? 0,
     heldHours: input.held,
-    entryMc: input.entryMc,
-    markMc: input.markMc,
+    entryMc: Math.round(markMc * shape),
+    markMc: Math.round(markMc),
     open: input.exit === undefined,
   };
 }

@@ -257,6 +257,8 @@ export interface TokenRef {
   symbol: string;
   mint: string;
   tint: string;
+  /** The token's own logo, or null if the chain had none to give. */
+  logo: string | null;
   /** Last market cap the floor saw, in USD. */
   markMc: number;
 }
@@ -270,6 +272,7 @@ for (const b of floor) {
         symbol: p.symbol,
         mint: p.mint,
         tint: p.tint,
+        logo: p.logo,
         markMc: p.markMc,
       });
     }
@@ -295,6 +298,7 @@ export function tokenByMint(mint: string): TokenRef {
     symbol: mint.slice(0, 4).toUpperCase(),
     mint,
     tint: "#7d8781",
+    logo: null,
     markMc: 0,
   };
 }

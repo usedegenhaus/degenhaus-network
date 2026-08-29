@@ -310,11 +310,18 @@ function BuyBox({ free }: { free: number }) {
             key={t.mint}
             type="button"
             onClick={() => setMint(t.mint)}
-            className="rounded border border-[var(--line-soft)] px-2 py-1 text-[0.6875rem] transition-colors hover:border-neon"
+            className="flex items-center gap-1.5 rounded border border-[var(--line-soft)] py-1 pr-2 pl-1 text-[0.6875rem] transition-colors hover:border-neon"
             title={t.mint}
           >
-            <span style={{ color: t.tint }}>${t.symbol}</span>{" "}
-            <span className="text-[var(--color-ash)]">{t.name}</span>
+            <TokenLogo
+              symbol={t.symbol}
+              tint={t.tint}
+              logo={t.logo}
+              name={t.name}
+              size={18}
+            />
+            <span className="text-chalk">${t.symbol}</span>
+            <span className="text-[var(--color-ash)]">{money(t.markMc)}</span>
           </button>
         ))}
       </div>
@@ -369,6 +376,7 @@ function Positions({ positions }: { positions: PositionView[] }) {
             <TokenLogo
               symbol={p.symbol}
               tint={p.tint}
+              logo={p.logo}
               name={p.token}
             />
 

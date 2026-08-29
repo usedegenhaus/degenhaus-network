@@ -17,6 +17,7 @@
     "viem": "^2.56.0"
   },
   "devDependencies": {
+    "@solana/web3.js": "^1.98.4",
     "@tailwindcss/postcss": "^4.1.12",
     "@types/node": "^22",
     "@types/react": "^19",

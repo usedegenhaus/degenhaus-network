@@ -95,6 +95,37 @@ until launch, and `token.live` is `false` — which is why the footer says the
 token is not trading rather than linking to a market that does not exist. Set
 the real mint and flip that flag and every market link follows.
 
+## Refreshing the floor's tokens
+
+The tokens on the floor are real Solana mints. Their name, symbol, logo and
+market cap are resolved from each token's own Metaplex metadata account and
+written into `src/data/tokens.generated.ts`, with the logos converted to webp
+under `public/images/tokens/`:
+
+```bash
+node scripts/sync-tokens.mjs
+```
+
+It runs at build time, not in the browser: resolving twenty tokens per page load
+would mean an RPC round trip and two gateway fetches each time, at the mercy of
+rate limits and whichever IPFS gateway is having a bad day.
+
+The public Solana endpoint is the default and works for a run this size. Point
+it at your own to go faster:
+
+```bash
+SOLANA_RPC_URL="https://…" node scripts/sync-tokens.mjs
+```
+
+Add or remove mints in `src/config/mints.ts`. A mint the chain has no metadata
+for is reported and left out rather than guessed at, and market figures are
+taken as the **median** across a token's pools — one faked pool once put a token
+on the floor at two quadrillion dollars, and a median cannot be moved by a
+single liar.
+
+**The trades are not real.** The tokens are; the books, fills and figures
+attached to them are fixed data. Both facts are stated on the docs page.
+
 ## Deploying to Vercel
 
 Import the repository, keep the detected Next.js preset, and set one

@@ -89,6 +89,7 @@ export default function OpenTradesPage() {
                   <TokenLogo
                     symbol={p.symbol}
                     tint={p.tint}
+                    logo={p.logo}
                     name={p.token}
                   />
                   <span className="min-w-0 flex-1">

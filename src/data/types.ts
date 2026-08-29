@@ -18,8 +18,10 @@ export interface Position {
   symbol: string;
   /** Mint address of the traded token. */
   mint: string;
-  /** Colour used for the fallback token tile. */
+  /** Colour behind the letter, when the token has no image of its own. */
   tint: string;
+  /** The token's own logo, converted to webp at sync time. */
+  logo: string | null;
   /** SOL put into the position. */
   costSol: number;
   /** SOL taken out. Zero while the position is open. */

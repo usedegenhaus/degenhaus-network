@@ -210,6 +210,16 @@ export default function DocsPage() {
             one. Nothing on this site can move funds out of your wallet, because
             nothing on this site has ever been given the ability to.
           </p>
+          <p>
+            The tokens are real, and that is worth being precise about. Every
+            token on the floor is a live Solana mint; its name, symbol, logo and
+            market cap are read from its own metadata account on chain.{" "}
+            <B>The trades attached to them are not real.</B> Nobody here made
+            that profit on that token — the books, the fills and the figures are
+            fixed data shipped with the site so the interface has something
+            honest-looking to be judged against. Read a row as a worked example,
+            never as somebody&apos;s record.
+          </p>
           <p>What is real is the signing. Specifically:</p>
           <ul className="list-disc space-y-1.5 pl-5 marker:text-[var(--color-ash)]">
             <li>
@@ -225,8 +235,13 @@ export default function DocsPage() {
               against your signature afterwards.
             </li>
             <li>
-              The floor&apos;s books, trades and seats, which are fixed data
-              shipped with the site rather than a live feed.
+              Each token&apos;s identity and market cap, resolved from its
+              Metaplex metadata account and refreshed by a build step rather
+              than fetched while you read.
+            </li>
+            <li>
+              The floor&apos;s books, trades and seats are the exception: fixed
+              data, not a live feed, and not anybody&apos;s trading record.
             </li>
           </ul>
           <p>
