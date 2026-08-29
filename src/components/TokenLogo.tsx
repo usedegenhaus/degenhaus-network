@@ -9,6 +9,10 @@
  * A plain `img` on purpose. These are 128px marks drawn at 32, so the image
  * optimiser has nothing to save and only adds a layer between the file and the
  * table. The wallet picker has always used a plain tag for the same reason.
+ *
+ * Loaded eagerly, also on purpose. Thirty of these sit in a scrolling panel and
+ * each is a couple of kilobytes; deferring them only staggers the table in
+ * front of the reader while it fills itself in.
  */
 export function TokenLogo({
   symbol,
@@ -32,7 +36,7 @@ export function TokenLogo({
         width={size}
         height={size}
         title={name ?? symbol}
-        loading="lazy"
+        loading="eager"
         decoding="async"
         className="shrink-0 rounded-full"
         style={{ width: size, height: size, display: "block" }}
