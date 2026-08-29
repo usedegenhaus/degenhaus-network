@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect } from "react";
 import { useWallet, type WalletOption } from "@/lib/wallet";
 
@@ -94,7 +95,16 @@ export function WalletModal() {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-1.5 flex items-start justify-between gap-4">
-          <h2 className="display text-lg">Take a seat</h2>
+          <h2 className="display flex items-center gap-2 text-lg">
+            <Image
+              src="/images/logo-mark.webp"
+              alt=""
+              width={22}
+              height={22}
+              priority
+            />
+            Take a seat
+          </h2>
           <button
             onClick={closeModal}
             disabled={signing}

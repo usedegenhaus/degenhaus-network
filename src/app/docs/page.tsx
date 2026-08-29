@@ -33,6 +33,14 @@ const SECTIONS = [
 export default function DocsPage() {
   return (
     <div className="mx-auto max-w-[46rem] px-4 py-10 sm:px-6">
+      <Image
+        src="/images/cover.webp"
+        alt={`${brand.name} — ${brand.tagline}`}
+        width={1500}
+        height={500}
+        priority
+        className="mb-8 w-full rounded-lg border border-[var(--line-soft)]"
+      />
       <p className="eyebrow">Docs</p>
       <h1 className="display mt-1 text-4xl">How the house works</h1>
       <p className="mt-3 text-[0.9375rem] leading-relaxed text-[var(--color-ash)]">
