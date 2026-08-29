@@ -46,7 +46,7 @@ export default function DocsPage() {
           <a
             key={s.id}
             href={`#${s.id}`}
-            className="flex items-baseline gap-2 py-1 text-[0.8125rem] text-[var(--color-ash)] transition-colors hover:text-brass"
+            className="flex items-baseline gap-2 py-1 text-[0.8125rem] text-[var(--color-ash)] transition-colors hover:text-neon"
           >
             <span className="tabular text-[0.6875rem] opacity-60">
               {String(s.n).padStart(2, "0")}
@@ -95,7 +95,7 @@ export default function DocsPage() {
         <Section id="backing" n={3} title="Backing a book">
           <ol className="list-decimal space-y-2 pl-5 marker:text-[var(--color-ash)]">
             <li>
-              Open the <Link href="/explore" className="text-brass">floor</Link>{" "}
+              Open the <Link href="/explore" className="text-neon">floor</Link>{" "}
               and read a book&apos;s closed trades. Its seat, its win rate and
               its average hold all come from those trades — not from how much
               money it holds.
@@ -117,7 +117,7 @@ export default function DocsPage() {
           <ol className="list-decimal space-y-2 pl-5 marker:text-[var(--color-ash)]">
             <li>
               Open a book from{" "}
-              <Link href="/trader" className="text-brass">
+              <Link href="/trader" className="text-neon">
                 My book
               </Link>
               . Give it a name, a lane, and your profit fee.
@@ -161,7 +161,7 @@ export default function DocsPage() {
 
         <Section id="seats" n={6} title="How seats are ranked">
           <p>
-            Every book has a numbered brass seat. Seats are ordered by house
+            Every book has a numbered seat. Seats are ordered by house
             points, and points come from what a book has actually returned on
             closed positions — not from how much it holds, how many backers it
             has, or how long it has been open.
@@ -259,7 +259,7 @@ export default function DocsPage() {
               href={brand.links.streamflow}
               target="_blank"
               rel="noreferrer noopener"
-              className="text-brass"
+              className="text-neon"
             >
               Streamflow
             </a>
@@ -268,7 +268,7 @@ export default function DocsPage() {
               href={brand.links.x}
               target="_blank"
               rel="noreferrer noopener"
-              className="text-brass"
+              className="text-neon"
             >
               X
             </a>
@@ -298,7 +298,7 @@ function Section({
   return (
     <section id={id} className="scroll-mt-20">
       <h2 className="display flex items-baseline gap-3 text-xl">
-        <span className="tabular text-sm text-brass">
+        <span className="tabular text-sm text-neon">
           {String(n).padStart(2, "0")}
         </span>
         {title}

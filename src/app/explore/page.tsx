@@ -54,7 +54,7 @@ export default function ExplorePage() {
             closed trades has no seat worth reading.
           </p>
         </div>
-        <Link href="/trader" className="btn btn-brass">
+        <Link href="/trader" className="btn btn-neon">
           Run your own book →
         </Link>
       </div>

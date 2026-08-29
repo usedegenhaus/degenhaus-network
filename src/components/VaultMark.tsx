@@ -19,7 +19,7 @@ function hash(seed: string): number {
   return (h ^ (h >>> 15)) >>> 0;
 }
 
-/** Brass through to cool grey, so the floor is not one colour. */
+/** Spread around the wheel, so the floor is not one colour. */
 const HUES = [38, 34, 44, 28, 16, 96, 168, 202, 262, 320];
 
 export function VaultMark({

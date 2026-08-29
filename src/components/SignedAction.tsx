@@ -21,8 +21,8 @@ function Receipt({ result }: { result: { ok: boolean; message: string } | null }
       role="status"
       className={`mt-2 rounded border px-2.5 py-1.5 text-[0.6875rem] leading-relaxed ${
         result.ok
-          ? "border-[rgba(82,192,139,0.35)] text-jade"
-          : "border-[rgba(217,96,63,0.4)] text-clay"
+          ? "border-[rgba(46,189,133,0.4)] text-jade"
+          : "border-[rgba(246,70,93,0.4)] text-clay"
       }`}
     >
       {result.message}
@@ -42,7 +42,7 @@ export function SignButton({
 }: {
   ticket: TicketRequest | (() => TicketRequest);
   children: ReactNode;
-  variant?: "plain" | "brass";
+  variant?: "plain" | "neon";
   small?: boolean;
   disabled?: boolean;
   /** Shown next to the button before it is pressed, e.g. the fee that applies. */
@@ -76,7 +76,7 @@ export function SignButton({
         type="button"
         onClick={() => void run()}
         disabled={disabled || busy || signing}
-        className={`btn ${variant === "brass" ? "btn-brass" : ""} ${small ? "btn-sm" : ""}`}
+        className={`btn ${variant === "neon" ? "btn-neon" : ""} ${small ? "btn-sm" : ""}`}
       >
         {busy ? "Check your wallet…" : children}
       </button>
@@ -99,7 +99,7 @@ export function AmountAction({
   build,
   note,
   onDone,
-  variant = "brass",
+  variant = "neon",
 }: {
   label: string;
   cta: string;
@@ -109,7 +109,7 @@ export function AmountAction({
   build: (amount: number) => TicketRequest;
   note?: string;
   onDone?: () => void;
-  variant?: "plain" | "brass";
+  variant?: "plain" | "neon";
 }) {
   const { connected, openModal, submit, signing } = useWallet();
   const [raw, setRaw] = useState("");
@@ -158,7 +158,7 @@ export function AmountAction({
             type="button"
             onClick={() => setRaw(String(max))}
             disabled={max <= 0}
-            className="absolute top-1/2 right-1.5 -translate-y-1/2 rounded px-1.5 py-0.5 text-[0.625rem] tracking-wider text-[var(--color-ash)] uppercase transition-colors hover:text-brass disabled:opacity-30"
+            className="absolute top-1/2 right-1.5 -translate-y-1/2 rounded px-1.5 py-0.5 text-[0.625rem] tracking-wider text-[var(--color-ash)] uppercase transition-colors hover:text-neon disabled:opacity-30"
           >
             Max
           </button>
@@ -167,7 +167,7 @@ export function AmountAction({
           type="button"
           onClick={() => void run()}
           disabled={busy || signing || (connected && !valid)}
-          className={`btn ${variant === "brass" ? "btn-brass" : ""} shrink-0`}
+          className={`btn ${variant === "neon" ? "btn-neon" : ""} shrink-0`}
         >
           {busy ? "Check your wallet…" : connected ? cta : "Connect wallet"}
         </button>

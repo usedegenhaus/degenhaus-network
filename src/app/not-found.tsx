@@ -9,7 +9,7 @@ export default function NotFound() {
         The link may be old, or the book behind it may have been closed. The
         floor is still open.
       </p>
-      <Link href="/" className="btn btn-brass mt-2">
+      <Link href="/" className="btn btn-neon mt-2">
         Back to the floor
       </Link>
     </div>

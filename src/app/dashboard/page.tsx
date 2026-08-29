@@ -40,7 +40,7 @@ export default function BackingPage() {
             Connect a wallet and this page fills with the books you are backing,
             what each is worth, and what you can take out.
           </p>
-          <button className="btn btn-brass mt-5" onClick={openModal}>
+          <button className="btn btn-neon mt-5" onClick={openModal}>
             Connect wallet
           </button>
         </section>
@@ -94,7 +94,7 @@ export default function BackingPage() {
           </span>
           <Link
             href="/explore"
-            className="ml-auto text-[0.75rem] text-brass hover:opacity-80"
+            className="ml-auto text-[0.75rem] text-neon hover:opacity-80"
           >
             Find one →
           </Link>
@@ -116,7 +116,7 @@ export default function BackingPage() {
             >
               <Plate seat={s.seat} />
               <Link href={`/vault/${s.vaultId}`} className="min-w-0 flex-1">
-                <span className="block truncate text-[0.8125rem] text-chalk hover:text-brass">
+                <span className="block truncate text-[0.8125rem] text-chalk hover:text-neon">
                   {s.vaultName}
                 </span>
                 <span className="tabular block text-[0.6875rem] text-[var(--color-ash)]">
@@ -151,7 +151,7 @@ export default function BackingPage() {
               <span className="flex w-full gap-1.5 sm:w-auto">
                 <SignButton
                   small
-                  variant="brass"
+                  variant="neon"
                   disabled={s.bankableSol <= 0}
                   ticket={{
                     kind: "bank",

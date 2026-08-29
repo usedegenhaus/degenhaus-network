@@ -25,7 +25,7 @@ export function Info({ children }: { children: string }) {
         onBlur={() => setOpen(false)}
         onMouseEnter={() => setOpen(true)}
         onMouseLeave={() => setOpen(false)}
-        className="grid h-3.5 w-3.5 place-items-center rounded-full border border-[var(--line)] text-[0.5rem] leading-none text-[var(--color-ash)] transition-colors hover:border-brass hover:text-brass"
+        className="grid h-3.5 w-3.5 place-items-center rounded-full border border-[var(--line)] text-[0.5rem] leading-none text-[var(--color-ash)] transition-colors hover:border-neon hover:text-neon"
       >
         i
       </button>

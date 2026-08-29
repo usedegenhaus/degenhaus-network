@@ -135,7 +135,7 @@ function BooksPanel() {
       <div className="border-t border-[var(--line-soft)] px-3 py-2">
         <Link
           href="/explore"
-          className="text-[0.75rem] text-brass hover:opacity-80"
+          className="text-[0.75rem] text-neon hover:opacity-80"
         >
           Open the full floor →
         </Link>
@@ -197,7 +197,7 @@ function EarnersPanel() {
                       runs{" "}
                       <Link
                         href={`/vault/${e.runs.id}`}
-                        className="text-brass hover:underline"
+                        className="text-neon hover:underline"
                       >
                         {e.runs.name}
                       </Link>
@@ -207,7 +207,7 @@ function EarnersPanel() {
                       backs{" "}
                       <Link
                         href={`/vault/${e.backs[0].id}`}
-                        className="text-brass hover:underline"
+                        className="text-neon hover:underline"
                       >
                         {e.backs[0].name}
                       </Link>

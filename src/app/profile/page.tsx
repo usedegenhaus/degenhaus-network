@@ -66,7 +66,7 @@ export default function ProfilePage() {
             Signing in is one message signature. It proves the address is yours
             and opens a session — it moves nothing and costs nothing.
           </p>
-          <button className="btn btn-brass mt-5" onClick={openModal}>
+          <button className="btn btn-neon mt-5" onClick={openModal}>
             Connect wallet
           </button>
         </section>

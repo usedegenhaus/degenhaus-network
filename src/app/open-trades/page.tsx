@@ -41,7 +41,7 @@ export default function OpenTradesPage() {
             Connect a wallet to see your book&apos;s positions and the stakes you
             have in other people&apos;s books.
           </p>
-          <button className="btn btn-brass mt-5" onClick={openModal}>
+          <button className="btn btn-neon mt-5" onClick={openModal}>
             Connect wallet
           </button>
         </section>
@@ -56,7 +56,7 @@ export default function OpenTradesPage() {
               {desk.book && (
                 <Link
                   href="/trader"
-                  className="ml-auto text-[0.75rem] text-brass hover:opacity-80"
+                  className="ml-auto text-[0.75rem] text-neon hover:opacity-80"
                 >
                   Open the desk →
                 </Link>
@@ -127,7 +127,7 @@ export default function OpenTradesPage() {
                   </span>
                   <SignButton
                     small
-                    variant="brass"
+                    variant="neon"
                     ticket={{ kind: "sell", positionId: p.id, sharePct: 100 }}
                   >
                     Close
@@ -145,7 +145,7 @@ export default function OpenTradesPage() {
               </span>
               <Link
                 href="/dashboard"
-                className="ml-auto text-[0.75rem] text-brass hover:opacity-80"
+                className="ml-auto text-[0.75rem] text-neon hover:opacity-80"
               >
                 Manage →
               </Link>

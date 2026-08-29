@@ -20,7 +20,7 @@ export function Logo({ compact = false }: { compact?: boolean }) {
       />
       {!compact && (
         <span className="display text-[1.0625rem] tracking-tight">
-          Degen<span className="text-brass">Haus</span>
+          Degen<span className="text-neon">Haus</span>
         </span>
       )}
     </Link>

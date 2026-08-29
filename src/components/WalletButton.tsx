@@ -24,7 +24,7 @@ export function WalletButton() {
 
   if (!connected) {
     return (
-      <button className="btn btn-brass btn-sm" onClick={openModal}>
+      <button className="btn btn-neon btn-sm" onClick={openModal}>
         Connect wallet
       </button>
     );
@@ -83,7 +83,7 @@ export function WalletModal() {
       aria-label="Connect a wallet"
       onClick={signing ? undefined : closeModal}
     >
-      <div className="absolute inset-0 bg-[rgba(6,4,3,0.86)] backdrop-blur-sm" />
+      <div className="absolute inset-0 bg-[rgba(0,0,0,0.88)] backdrop-blur-sm" />
       <div
         className="panel settle relative flex max-h-[84vh] w-full max-w-[26rem] flex-col p-5"
         onClick={(e) => e.stopPropagation()}
@@ -140,7 +140,7 @@ export function WalletModal() {
         </div>
 
         {notice && (
-          <p className="mt-4 rounded border border-[rgba(217,96,63,0.4)] px-3 py-2 text-[0.6875rem] leading-relaxed text-clay">
+          <p className="mt-4 rounded border border-[rgba(246,70,93,0.4)] px-3 py-2 text-[0.6875rem] leading-relaxed text-clay">
             {notice}
           </p>
         )}
@@ -167,11 +167,11 @@ function WalletRow({
     <button
       onClick={() => void onPick(option)}
       disabled={busy}
-      className="flex items-center gap-3 rounded border border-[var(--line)] bg-[rgba(224,163,60,0.05)] px-3 py-2.5 text-left transition-colors hover:border-brass disabled:opacity-45"
+      className="flex items-center gap-3 rounded border border-[var(--line)] bg-[rgba(0,229,122,0.05)] px-3 py-2.5 text-left transition-colors hover:border-neon disabled:opacity-45"
     >
       <WalletIcon src={option.icon} />
       <span className="text-sm text-chalk">{option.name}</span>
-      <span className="eyebrow ml-auto text-brass">Ready</span>
+      <span className="eyebrow ml-auto text-neon">Ready</span>
     </button>
   );
 }

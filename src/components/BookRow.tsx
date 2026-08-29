@@ -41,7 +41,7 @@ export function BookRow({ book, wide = false }: { book: Book; wide?: boolean }) 
           </span>
           {vault.verified && (
             <span
-              className="h-1.5 w-1.5 shrink-0 rounded-full bg-brass"
+              className="h-1.5 w-1.5 shrink-0 rounded-full bg-neon"
               title="The house has checked who runs this book"
               aria-label="Checked by the house"
             />

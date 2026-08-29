@@ -62,7 +62,7 @@ export function VaultView({ id }: { id: string }) {
                   {vault.name}
                   {vault.verified && (
                     <span
-                      className="h-2 w-2 rounded-full bg-brass"
+                      className="h-2 w-2 rounded-full bg-neon"
                       title="The house has checked who runs this book"
                       aria-label="Checked by the house"
                     />
@@ -255,7 +255,7 @@ function BackPanel({
 
       {!connected ? (
         <>
-          <button className="btn btn-brass mt-4 w-full" onClick={openModal}>
+          <button className="btn btn-neon mt-4 w-full" onClick={openModal}>
             Connect wallet
           </button>
           <p className="mt-2 text-[0.6875rem] leading-relaxed text-[var(--color-ash)]">
@@ -328,7 +328,7 @@ function BackPanel({
               <div className="flex flex-wrap gap-2">
                 <SignButton
                   small
-                  variant="brass"
+                  variant="neon"
                   disabled={stake.bankableSol <= 0}
                   ticket={{ kind: "bank", vaultId, amount: stake.bankableSol }}
                   confirm={

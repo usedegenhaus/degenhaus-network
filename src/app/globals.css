@@ -3,22 +3,26 @@
 /*
   DegenHaus — the floor.
 
-  The room is warm dark rather than blue dark: everything neutral is shifted
-  toward brown so the brass reads as metal in a room, not as a highlight on a
-  screen. Two accents carry direction (jade up, clay down) and one carries the
-  house itself (brass). Nothing else is coloured.
+  Black ground, green signal. The neutrals are true greys so the green is the
+  only hue with a job: it marks what the house itself is doing — the primary
+  action, the current page, a front-row seat. Direction has its own two
+  colours, gain and loss, and they are the only other things allowed colour.
+
+  The gain green and the house green are deliberately close but not equal: one
+  is a state, the other is a control, and a control that reads as a number is
+  a control people mis-click.
 */
 
 @theme {
-  --color-void: #0b0907;
-  --color-slab: #14100c;
-  --color-raise: #1c1712;
-  --color-brass: #e0a33c;
-  --color-brass-deep: #a8762a;
-  --color-chalk: #efe7da;
-  --color-ash: #8b8073;
-  --color-jade: #52c08b;
-  --color-clay: #d9603f;
+  --color-void: #000000;
+  --color-slab: #0b0e0c;
+  --color-raise: #141917;
+  --color-neon: #00e57a;
+  --color-neon-deep: #00a758;
+  --color-chalk: #ededef;
+  --color-ash: #7d8781;
+  --color-jade: #2ebd85;
+  --color-clay: #f6465d;
 
   --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
@@ -26,9 +30,9 @@
 }
 
 :root {
-  --line: rgba(224, 163, 60, 0.14);
-  --line-soft: rgba(239, 231, 218, 0.07);
-  --plate: linear-gradient(160deg, #d9a13c 0%, #8a5f1d 52%, #c9913a 100%);
+  --line: rgba(0, 229, 122, 0.16);
+  --line-soft: rgba(237, 237, 239, 0.08);
+  --plate: linear-gradient(160deg, #00e57a 0%, #008a4e 52%, #00d071 100%);
   color-scheme: dark;
 }
 
@@ -54,25 +58,25 @@
     -webkit-font-smoothing: antialiased;
 
     /*
-      The room. A slow brass wash from the top left, so panels near the header
+      The room. A slow green wash from the top left, so panels near the header
       sit in a little more light than the ones at the bottom of a long list.
     */
     background-image:
       radial-gradient(
         120ch 60ch at 12% -10%,
-        rgba(224, 163, 60, 0.07),
+        rgba(0, 229, 122, 0.06),
         transparent 65%
       ),
       radial-gradient(
         90ch 50ch at 92% 4%,
-        rgba(82, 192, 139, 0.035),
+        rgba(0, 229, 122, 0.025),
         transparent 60%
       );
     background-attachment: fixed;
   }
 
   ::selection {
-    background: rgba(224, 163, 60, 0.28);
+    background: rgba(0, 229, 122, 0.28);
     color: var(--color-chalk);
   }
 
@@ -89,9 +93,9 @@
     color: inherit;
   }
 
-  /* Keyboard users get the brass ring; pointer users are not shouted at. */
+  /* Keyboard users get the green ring; pointer users are not shouted at. */
   :focus-visible {
-    outline: 2px solid var(--color-brass);
+    outline: 2px solid var(--color-neon);
     outline-offset: 2px;
     border-radius: 2px;
   }
@@ -161,10 +165,11 @@
   /* ---------------------------------------------------------------- *
    * The seat plate
    *
-   * The house's one piece of jewellery. A book's rank is a numbered brass
-   * plate, and it is the same object everywhere it appears — leaderboard,
-   * list row, the book's own page — so a seat is recognisable at a glance
-   * without reading the number.
+   * The house's one piece of jewellery. A book's rank is a numbered plate,
+   * and it is the same object everywhere it appears — leaderboard, list row,
+   * the book's own page — so a seat is recognisable at a glance without
+   * reading the number. The front row is struck in the house green; the rest
+   * are graphite, which is most of them.
    * ---------------------------------------------------------------- */
 
   .plate {
@@ -176,24 +181,24 @@
     padding: 0 0.3rem;
     border-radius: 3px;
     background: var(--plate);
-    color: #2b1c05;
+    color: #04160c;
     font-family: var(--font-mono);
     font-size: 0.6875rem;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.02em;
     box-shadow:
-      inset 0 1px 0 rgba(255, 244, 214, 0.55),
-      inset 0 -1px 0 rgba(0, 0, 0, 0.35),
-      0 1px 2px rgba(0, 0, 0, 0.5);
+      inset 0 1px 0 rgba(190, 255, 224, 0.5),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.4),
+      0 1px 2px rgba(0, 0, 0, 0.6);
   }
 
-  /* Seats past the front row are cast in dull metal, not brass. */
+  /* Seats past the front row are cast in graphite, not green. */
   .plate-cold {
-    background: linear-gradient(160deg, #3a332a 0%, #221d18 55%, #332c24 100%);
+    background: linear-gradient(160deg, #2b312e 0%, #171b19 55%, #242927 100%);
     color: var(--color-ash);
     box-shadow:
-      inset 0 1px 0 rgba(239, 231, 218, 0.08),
+      inset 0 1px 0 rgba(237, 237, 239, 0.09),
       inset 0 -1px 0 rgba(0, 0, 0, 0.4);
   }
 
@@ -229,8 +234,8 @@
   }
 
   .btn:hover:not(:disabled) {
-    border-color: rgba(224, 163, 60, 0.45);
-    background: rgba(224, 163, 60, 0.07);
+    border-color: rgba(0, 229, 122, 0.45);
+    background: rgba(0, 229, 122, 0.07);
   }
 
   .btn:disabled {
@@ -238,15 +243,15 @@
     cursor: not-allowed;
   }
 
-  .btn-brass {
+  .btn-neon {
     border-color: transparent;
-    background: var(--color-brass);
-    color: #241703;
+    background: var(--color-neon);
+    color: #04160c;
     font-weight: 600;
   }
 
-  .btn-brass:hover:not(:disabled) {
-    background: #eeb555;
+  .btn-neon:hover:not(:disabled) {
+    background: #2bf494;
     border-color: transparent;
   }
 
@@ -285,8 +290,8 @@
   }
 
   .seg > button[aria-pressed="true"] {
-    background: rgba(224, 163, 60, 0.14);
-    color: var(--color-brass);
+    background: rgba(0, 229, 122, 0.14);
+    color: var(--color-neon);
   }
 
   .field {
@@ -307,7 +312,7 @@
   }
 
   .field:focus {
-    border-color: rgba(224, 163, 60, 0.45);
+    border-color: rgba(0, 229, 122, 0.45);
     outline: none;
   }
 
@@ -323,7 +328,7 @@
   }
 
   .row:hover {
-    background: rgba(224, 163, 60, 0.05);
+    background: rgba(0, 229, 122, 0.05);
   }
 
   /* ---------------------------------------------------------------- *
@@ -355,7 +360,7 @@
 
   .thin-scroll::-webkit-scrollbar-thumb,
   .scroll-y::-webkit-scrollbar-thumb {
-    background: rgba(224, 163, 60, 0.18);
+    background: rgba(0, 229, 122, 0.18);
     border-radius: 8px;
   }
 

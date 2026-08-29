@@ -50,7 +50,7 @@ export default function TraderPage() {
             you make for them. Connect a wallet to start — it costs one
             signature and no fee.
           </p>
-          <button className="btn btn-brass mt-5" onClick={openModal}>
+          <button className="btn btn-neon mt-5" onClick={openModal}>
             Connect wallet
           </button>
         </section>
@@ -141,7 +141,7 @@ function OpenBookForm() {
                 aria-pressed={focus === o.id}
                 className={`rounded border p-2.5 text-left transition-colors ${
                   focus === o.id
-                    ? "border-brass bg-[rgba(224,163,60,0.08)]"
+                    ? "border-neon bg-[rgba(0,229,122,0.08)]"
                     : "border-[var(--line-soft)] hover:border-[var(--line)]"
                 }`}
               >
@@ -194,7 +194,7 @@ function OpenBookForm() {
         <hr className="rule" />
 
         <SignButton
-          variant="brass"
+          variant="neon"
           disabled={!nameOk || !feeOk}
           ticket={() => ({
             kind: "open-book",
@@ -309,7 +309,7 @@ function BuyBox({ free }: { free: number }) {
             key={t.mint}
             type="button"
             onClick={() => setMint(t.mint)}
-            className="rounded border border-[var(--line-soft)] px-2 py-1 text-[0.6875rem] transition-colors hover:border-brass"
+            className="rounded border border-[var(--line-soft)] px-2 py-1 text-[0.6875rem] transition-colors hover:border-neon"
             title={t.mint}
           >
             <span style={{ color: t.tint }}>${t.symbol}</span>{" "}
@@ -411,7 +411,7 @@ function Positions({ positions }: { positions: PositionView[] }) {
                 <SignButton
                   key={pct}
                   small
-                  variant={pct === 100 ? "brass" : "plain"}
+                  variant={pct === 100 ? "neon" : "plain"}
                   ticket={{ kind: "sell", positionId: p.id, sharePct: pct }}
                 >
                   Sell {pct}%
