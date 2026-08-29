@@ -30,7 +30,6 @@ export interface DeskPosition {
   symbol: string;
   mint: string;
   tint: string;
-  logo: string | null;
   costSol: number;
   entryMc: number;
   openedAt: number;

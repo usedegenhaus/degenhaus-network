@@ -369,7 +369,6 @@ function Positions({ positions }: { positions: PositionView[] }) {
             <TokenLogo
               symbol={p.symbol}
               tint={p.tint}
-              logo={p.logo}
               name={p.token}
             />
 

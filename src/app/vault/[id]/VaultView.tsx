@@ -366,7 +366,7 @@ function BackPanel({
 
 function TokenTile({ p }: { p: Position }) {
   return (
-    <TokenLogo symbol={p.symbol} tint={p.tint} logo={p.logo} name={p.token} />
+    <TokenLogo symbol={p.symbol} tint={p.tint} name={p.token} />
   );
 }
 

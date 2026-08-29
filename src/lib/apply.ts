@@ -137,7 +137,6 @@ function buy(desk: Desk, t: TicketRequest, now: number): Applied {
       symbol: token.symbol,
       mint,
       tint: token.tint,
-      logo: token.logo,
       costSol: amount,
       entryMc: token.markMc,
       openedAt: now,
