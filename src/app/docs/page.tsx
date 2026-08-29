@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { brand } from "@/config/brand";
 import { houseRules, token } from "@/config/token";
@@ -227,6 +228,22 @@ export default function DocsPage() {
         </Section>
 
         <Section id="token" n={9} title="The house token">
+          <div className="panel-flat flex items-center gap-3 p-3">
+            <Image
+              src="/images/tokens/degens.webp"
+              alt={`The ${token.ticker} mark`}
+              width={44}
+              height={44}
+              className="rounded-full"
+            />
+            <div>
+              <p className="display text-base text-chalk">{token.ticker}</p>
+              <p className="text-[0.75rem]">
+                {token.name} · Solana ·{" "}
+                {token.live ? "trading" : "not trading yet"}
+              </p>
+            </div>
+          </div>
           <p>
             {token.ticker} is the token of the house. It is{" "}
             {token.live ? "trading" : (

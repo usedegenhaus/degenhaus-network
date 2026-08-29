@@ -8,6 +8,7 @@
  * anything of yours to configure.
  */
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { Empty } from "@/components/Empty";
@@ -165,7 +166,16 @@ export default function ProfilePage() {
           </section>
 
           <section className="panel p-4">
-            <h2 className="display text-[0.9375rem]">The house token</h2>
+            <h2 className="display flex items-center gap-2 text-[0.9375rem]">
+              <Image
+                src="/images/tokens/degens.webp"
+                alt=""
+                width={22}
+                height={22}
+                className="rounded-full"
+              />
+              The house token
+            </h2>
             <p className="mt-1.5 text-[0.75rem] leading-relaxed text-[var(--color-ash)]">
               {token.ticker} is the token of the house. It is{" "}
               {token.live ? "trading now" : "not trading yet"} — the mint below
